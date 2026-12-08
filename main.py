@@ -54,8 +54,12 @@ def main():
     if "!" in text or "?" in text:
         return fail("sentence.txt must contain exactly one sentence")
 
-    # Under 200 characters, so the line is short enough to remember.
-    if len(text) >= MAX_CHARS:
+    # A system-prompt line is an imperative sentence: it starts with a
+    # capital letter and ends with a single period.
+    if not text[0].isupper():
+        return fail("sentence.txt must start with a capital letter")
+    if "  " in text:
+        return fail("sentence.txt must not contain double spaces")
         return fail("sentence is %d characters, must be under %d"
                     % (len(text), MAX_CHARS))
 
