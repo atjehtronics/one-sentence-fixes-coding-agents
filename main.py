@@ -60,6 +60,9 @@ def main():
         return fail("sentence.txt must start with a capital letter")
     if "  " in text:
         return fail("sentence.txt must not contain double spaces")
+
+    # Under 200 characters, so the line is short enough to remember.
+    if len(text) >= MAX_CHARS:
         return fail("sentence is %d characters, must be under %d"
                     % (len(text), MAX_CHARS))
 
